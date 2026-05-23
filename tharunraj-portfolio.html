@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tharunraj Narasimamorthy — e-Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson: #9B1C2E;
+    --gold: #C9972A;
+    --dark: #1a1a1a;
+    --light: #faf9f7;
+    --muted: #6b6560;
+    --border: #e8e3dd;
+    --section-bg: #f4f1ec;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(26,26,26,0.96);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 60px;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 0.75rem;
+    text-decoration: none;
+  }
+  .nav-logo {
+    width: 34px; height: 34px;
+    background: var(--crimson);
+    display: grid; place-items: center;
+    font-family: 'Playfair Display', serif;
+    color: #fff; font-size: 1rem; font-weight: 700;
+    border-radius: 4px;
+  }
+  .nav-title {
+    color: #fff; font-size: 0.9rem; font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.75); text-decoration: none;
+    font-size: 0.85rem; letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #1a1a1a 55%, #2d1a1f 100%);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 100px 2.5rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  #home::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 40%, rgba(155,28,46,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,151,42,0.10) 0%, transparent 70%);
+  }
+  .hero-content { position: relative; max-width: 800px; }
+  .hero-eyebrow {
+    font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 900; line-height: 1.0;
+    color: #fff;
+    margin-bottom: 0.8rem;
+  }
+  .hero-name span { color: var(--crimson); }
+  .hero-sub {
+    font-size: 1.05rem; color: rgba(255,255,255,0.6);
+    margin-bottom: 2.5rem; max-width: 560px;
+  }
+  .hero-school {
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 30px;
+    padding: 0.45rem 1.2rem;
+    font-size: 0.82rem; color: rgba(255,255,255,0.7);
+    letter-spacing: 0.04em;
+    margin-bottom: 2.5rem;
+  }
+  .hero-values {
+    display: flex; gap: 1.5rem; flex-wrap: wrap;
+  }
+  .value-chip {
+    padding: 0.4rem 1rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 4px;
+    font-size: 0.78rem; color: rgba(255,255,255,0.55);
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center;
+    gap: 6px; color: rgba(255,255,255,0.3); font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    animation: bounce 2s infinite;
+  }
+  .scroll-hint::after {
+    content: '↓'; font-size: 1rem;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ── SECTION WRAPPER ── */
+  section { padding: 5rem 2.5rem; }
+  .section-inner { max-width: 900px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--crimson); margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700; line-height: 1.2;
+    margin-bottom: 2.5rem;
+  }
+  .divider {
+    width: 48px; height: 3px;
+    background: var(--gold);
+    margin-bottom: 2.5rem;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--light); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+    align-items: start;
+  }
+  .about-text p { color: #444; margin-bottom: 1rem; }
+  .photo-placeholder {
+    background: var(--section-bg);
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    min-height: 300px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 0.5rem;
+    color: var(--muted); font-size: 0.85rem;
+  }
+  .photo-placeholder .icon { font-size: 2.5rem; }
+
+  /* ── VIPS ── */
+  #vips { background: var(--section-bg); }
+  .vips-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  }
+  .vips-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem 1.2rem;
+    border-top: 3px solid var(--crimson);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .vips-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--crimson); font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+  }
+  .vips-card p { font-size: 0.85rem; color: #555; }
+
+  /* ── ACHIEVEMENTS ── */
+  #achievements { background: var(--light); }
+  .achieve-hero {
+    background: linear-gradient(135deg, var(--dark) 0%, #2d1a1f 100%);
+    border-radius: 12px;
+    padding: 3rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative; overflow: hidden;
+  }
+  .achieve-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(155,28,46,0.3) 0%, transparent 70%);
+  }
+  .achieve-hero h2 {
+    position: relative;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; color: #fff;
+    margin-bottom: 0.5rem;
+  }
+  .achieve-hero p { position: relative; color: rgba(255,255,255,0.5); }
+
+  .achieve-cards {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .achieve-card {
+    border: 1px solid var(--border);
+    border-radius: 8px; overflow: hidden;
+  }
+  .achieve-card-img {
+    height: 180px; background: var(--section-bg);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 0.8rem;
+  }
+  .achieve-card-body { padding: 1.2rem 1.5rem; }
+  .achieve-card-body h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--crimson); font-size: 1.05rem;
+    margin-bottom: 0.25rem;
+  }
+  .achieve-card-body .sub { font-size: 0.78rem; color: var(--muted); }
+
+  /* ── AWARDS ── */
+  #awards { background: var(--section-bg); }
+  .awards-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .award-row {
+    display: grid; grid-template-columns: 180px 1fr;
+    gap: 2rem; align-items: center;
+    background: #fff; border-radius: 8px; overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  .award-cert {
+    background: var(--section-bg);
+    min-height: 140px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; color: var(--muted); text-align: center; padding: 1rem;
+  }
+  .award-cert.has-cert {
+    background: #fff9f0;
+    border-left: 4px solid var(--gold);
+  }
+  .award-info { padding: 1.2rem 1.5rem 1.2rem 0; }
+  .award-info h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .award-info p { font-size: 0.85rem; color: #555; }
+  .award-badge {
+    display: inline-block; margin-top: 0.5rem;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase;
+    border-radius: 30px;
+    background: #fff4dc; color: var(--gold);
+    border: 1px solid var(--gold);
+  }
+
+  /* ── COMPETITION ── */
+  #competition { background: var(--light); }
+  .comp-block {
+    border-left: 4px solid var(--crimson);
+    padding: 1.5rem 2rem;
+    background: #fff;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .comp-block h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.8rem; }
+  .comp-block ul { padding-left: 1.2rem; color: #555; }
+  .comp-block li { margin-bottom: 0.4rem; font-size: 0.9rem; }
+  .placement {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-weight: 600; color: var(--gold);
+    font-size: 0.85rem; margin-bottom: 0.6rem;
+  }
+
+  /* ── LEADERSHIP ── */
+  #leadership { background: var(--section-bg); }
+  .leadership-table {
+    width: 100%; border-collapse: collapse;
+    background: #fff; border-radius: 8px; overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  .leadership-table th {
+    background: var(--dark); color: #fff;
+    padding: 0.9rem 1rem; text-align: left;
+    font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase;
+    font-weight: 500;
+  }
+  .leadership-table td {
+    padding: 0.85rem 1rem; font-size: 0.88rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .leadership-table tr:last-child td { border-bottom: none; }
+  .leadership-table tr:hover td { background: #faf8f5; }
+  .rank-badge {
+    display: inline-block;
+    padding: 0.2rem 0.65rem; border-radius: 30px;
+    font-size: 0.72rem; font-weight: 600;
+    background: #fff0f2; color: var(--crimson);
+    border: 1px solid rgba(155,28,46,0.2);
+  }
+
+  /* ── NPCC ── */
+  #npcc { background: var(--light); }
+  .npcc-intro {
+    background: linear-gradient(135deg, #1a1a1a, #1a2a3a);
+    border-radius: 12px;
+    padding: 2.5rem;
+    color: #fff;
+    margin-bottom: 2rem;
+  }
+  .npcc-intro h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; margin-bottom: 0.8rem;
+    color: var(--gold);
+  }
+  .npcc-intro p { color: rgba(255,255,255,0.7); }
+
+  /* ── FEEDBACK ── */
+  #feedback { background: var(--section-bg); }
+  .feedback-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+  }
+  .feedback-group {
+    background: #fff; border-radius: 8px; padding: 1.5rem;
+    border-top: 3px solid var(--gold);
+  }
+  .feedback-group h3 { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.8rem; }
+  .feedback-item {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem; color: #555;
+    font-style: italic;
+  }
+  .feedback-item:last-child { border-bottom: none; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 3rem 2.5rem;
+    text-align: center;
+  }
+  .footer-values {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.2em;
+    margin-bottom: 1rem;
+  }
+  .footer-values span { color: var(--gold); }
+  .footer-copy { color: rgba(255,255,255,0.25); font-size: 0.78rem; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 1.2rem; }
+    .nav-links { display: none; }
+    section { padding: 3.5rem 1.2rem; }
+    .about-grid,
+    .achieve-cards,
+    .feedback-grid,
+    .vips-grid { grid-template-columns: 1fr; }
+    .award-row { grid-template-columns: 1fr; }
+    .award-cert { min-height: 80px; }
+    .hero-name { font-size: 2.8rem; }
+    #home { padding: 90px 1.2rem 3rem; }
+    .achieve-hero { padding: 2rem 1.2rem; }
+    .leadership-table { font-size: 0.8rem; }
+    .leadership-table th, .leadership-table td { padding: 0.6rem 0.6rem; }
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-brand">
+    <div class="nav-logo">TN</div>
+    <span class="nav-title">Tharunraj's e-portfolio</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About Me</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#leadership">Leader with Heart</a></li>
+    <li><a href="#npcc">NPCC</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-content fade-in visible">
+    <div class="hero-eyebrow">e-Portfolio · Jurong Secondary School</div>
+    <h1 class="hero-name">Tharunraj<br><span>Narasimamorthy</span></h1>
+    <p class="hero-sub">A responsible, curious, and driven student passionate about leadership, sports, and making a positive impact in my community.</p>
+    <div class="hero-school">📍 Jurong Secondary School · Singapore</div>
+    <div class="hero-values">
+      <span class="value-chip">Loyalty</span>
+      <span class="value-chip">Industry</span>
+      <span class="value-chip">Sincerity</span>
+      <span class="value-chip">Love</span>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll</div>
+</section>
+
+<!-- ABOUT ME -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">Who I Am</div>
+    <h2 class="section-title">My Journey in<br>Jurong Secondary School</h2>
+    <div class="divider"></div>
+    <div class="about-grid fade-in">
+      <div class="about-text">
+        <p>I am Tharunraj Narasimamorthy, a dedicated and responsible student who enjoys both academics and co-curricular activities. I am passionate about sports, particularly basketball, badminton and cricket, as they help me stay disciplined, focused, and physically active.</p>
+        <p>At school, I enjoy participating in events such as the National Day parade and the annual sports carnival, where students from different houses come together in the spirit of teamwork and healthy competition. These experiences have taught me the importance of cooperation, respect, and school pride.</p>
+        <p>In my free time, I enjoy exploring new interests and learning from the people around me. I believe that every experience, no matter how small, contributes to personal growth — whether it's rubics cubing, cooking, or just learning new things. My goal is to continue improving myself and to be someone who can inspire and support others in their journey as well.</p>
+      </div>
+      <div class="photo-placeholder">
+        <div class="icon">📷</div>
+        <div>Upload your photo here</div>
+        <div style="font-size:0.72rem;color:#bbb;margin-top:4px;">[Replace placeholder with your image]</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO AM I — VIPS -->
+<section id="vips">
+  <div class="section-inner">
+    <div class="section-label">My V.I.P.S</div>
+    <h2 class="section-title">Who Am I?</h2>
+    <div class="divider"></div>
+    <div class="vips-grid fade-in">
+      <div class="vips-card">
+        <h3>Values</h3>
+        <p>I value responsibility and dedication because I believe that doing something well means staying committed even when it's hard. Whether I'm working on a project, helping someone, or facing challenges, I try my best to follow through and take ownership of what I do.</p>
+      </div>
+      <div class="vips-card">
+        <h3>Interests</h3>
+        <p>I am interested in badminton, cricket, and NPCC because they all challenge me in different ways. Badminton sharpens my reflexes and focus, cricket teaches me teamwork and strategy, and NPCC builds my leadership and resilience.</p>
+      </div>
+      <div class="vips-card">
+        <h3>Personality</h3>
+        <p>I prefer exploring things on my own first, then bouncing ideas off others because I like understanding things deeply before I share. I'm curious, independent, and I enjoy working with people who also take things seriously and want to create something meaningful.</p>
+      </div>
+      <div class="vips-card">
+        <h3>Skills</h3>
+        <p>I am confident in my leadership skills because of my roles in the Student Council, as a class monitor, and through NPCC. These experiences have taught me how to stay calm under pressure, guide others, and handle responsibilities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MY ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-inner">
+    <div class="achieve-hero fade-in">
+      <h2>Champion of Mind</h2>
+      <p>My Achievements at Jurong Secondary School</p>
+    </div>
+
+    <div class="section-label">Achievement Types</div>
+    <h2 class="section-title">My Achievements</h2>
+    <div class="divider"></div>
+
+    <div class="achieve-cards fade-in">
+      <div class="achieve-card">
+        <div class="achieve-card-img">🤝 Community & Service Image</div>
+        <div class="achieve-card-body">
+          <h3>Concerned Citizen</h3>
+          <p class="sub">Values in Action · Service Learning · Community Service</p>
+          <p style="margin-top:0.5rem;font-size:0.85rem;color:#555;">[Description/Involvement in Programme] — [What I have Learnt?]</p>
+        </div>
+      </div>
+      <div class="achieve-card">
+        <div class="achieve-card-img">📚 Persevering Learner Image</div>
+        <div class="achieve-card-body">
+          <h3>Persevering Learner</h3>
+          <p class="sub">Self-directed Learning · Resilience in the learning process</p>
+          <p style="margin-top:0.5rem;font-size:0.85rem;color:#555;">[Description/Involvement in Programme] — [What I have Learnt?]</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Awards -->
+    <div id="awards">
+      <div class="section-label">Recognition</div>
+      <h2 class="section-title">My Awards &amp; Certificates</h2>
+      <div class="divider"></div>
+      <div class="awards-list fade-in">
+
+        <div class="award-row">
+          <div class="award-cert has-cert">
+            <div style="text-align:center;font-size:0.72rem;font-weight:600;">
+              JURONG SECONDARY SCHOOL<br>
+              <span style="color:var(--crimson);font-size:0.8rem;margin:4px 0;display:block;">SAC Outstanding<br>Normal Course Award 2025</span>
+              Awarded to<br><strong>THARUNRAJ NARASIMAMORTHY</strong><br>
+              Academic Year 2024
+            </div>
+          </div>
+          <div class="award-info">
+            <h3>SAC Outstanding Normal Course Award 2025</h3>
+            <p>Given to students who show exceptional academic performance, CCA achievements and exemplary conduct.</p>
+            <span class="award-badge">Academic Year 2024</span>
+          </div>
+        </div>
+
+        <div class="award-row">
+          <div class="award-cert has-cert">
+            <div style="text-align:center;font-size:0.72rem;font-weight:600;">
+              2025 JSS<br>
+              <span style="color:var(--crimson);font-size:0.8rem;margin:4px 0;display:block;">Extra Mile Award</span>
+              Awarded to<br><strong>THARUNRAJ NARASIMAMORTHY</strong><br>
+              Class S3-7 · Term 1 2025
+            </div>
+          </div>
+          <div class="award-info">
+            <h3>JSS Extra Mile Award</h3>
+            <p>This award is given to students who go the extra mile to live out our school values (Loyalty, Industry, Sincerity and Love).</p>
+            <span class="award-badge">Term 1 2025</span>
+          </div>
+        </div>
+
+        <div style="margin-top:2rem;">
+          <div class="section-label">Primary School</div>
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:1.5rem;color:var(--crimson)">Past Awards from Primary School</h3>
+          <div class="awards-list">
+            <div class="award-row">
+              <div class="award-cert has-cert">
+                <div style="text-align:center;font-size:0.72rem;font-weight:600;">
+                  YEW TEE PRIMARY SCHOOL<br>
+                  <span style="color:var(--gold);font-size:0.75rem;display:block;margin:4px 0;">Academic Award 2021</span>
+                  THARUNRAJ NARASIMAMORTHY<br>
+                  5 Respect
+                </div>
+              </div>
+              <div class="award-info">
+                <h3>Academic Award 2021</h3>
+                <p>Given to students who do exceptionally well in their academics.</p>
+                <span class="award-badge">Yew Tee Primary School</span>
+              </div>
+            </div>
+            <div class="award-row">
+              <div class="award-cert has-cert">
+                <div style="text-align:center;font-size:0.72rem;font-weight:600;">
+                  YEW TEE PRIMARY SCHOOL<br>
+                  <span style="color:var(--gold);font-size:0.75rem;display:block;margin:4px 0;">Leadership in Service Award</span>
+                  THARUNRAJ NARASIMAMORTHY
+                </div>
+              </div>
+              <div class="award-info">
+                <h3>Leadership in Service Award</h3>
+                <p>An award given to all class councilors.</p>
+                <span class="award-badge">Yew Tee Primary School</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLEXIBLE THINKER / COMPETITION -->
+<section id="competition">
+  <div class="section-inner">
+    <div class="section-label">Flexible Thinker &amp; Confident Person</div>
+    <h2 class="section-title">Competition Highlights</h2>
+    <div class="divider"></div>
+    <div class="comp-block fade-in">
+      <div class="placement">🥈 2nd Place (Year 2) · 🥉 3rd Place (Year 1)</div>
+      <h3>Inter-School Tamil Advertisement Competition</h3>
+      <ul>
+        <li>I took part in a Tamil Advertisement Competition where I worked with two teammates to create and perform an advertisement based on a surprise item given to us. We had only 30 minutes to plan and act it out in front of judges.</li>
+        <li>It was my first time joining such a competition, and we achieved 3rd place in the first year and improved to 2nd place the next year.</li>
+        <li>Through this competition, I learnt how to think creatively under pressure, present ideas confidently in Tamil, and collaborate effectively as a team. It also improved my public speaking and helped me stay calm while performing in front of an audience and judges.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- LEADER WITH HEART -->
+<section id="leadership">
+  <div class="section-inner">
+    <div class="section-label">Leader with Heart</div>
+    <h2 class="section-title">My Leadership Development &amp; Journey</h2>
+    <div class="divider"></div>
+    <div class="fade-in">
+      <table class="leadership-table">
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th>Leadership Appointment(s)</th>
+            <th>Competencies</th>
+            <th>Development Plans</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2026</td>
+            <td><span class="rank-badge">Student Councillor</span></td>
+            <td>Ethics &amp; Safety<br><span style="color:#bbb;font-size:0.78rem;">Self-Organizing</span></td>
+            <td style="color:#aaa;font-size:0.82rem;">Plan for …<br>Mentor my Sec 1 SLTs to be …<br>Conversations with …</td>
+          </tr>
+          <tr>
+            <td>2023–2023</td>
+            <td><span class="rank-badge">Lance Corporal</span></td>
+            <td style="color:#888;font-size:0.82rem;">Efficient Learning</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>2024–2024</td>
+            <td><span class="rank-badge">Corporal</span></td>
+            <td style="color:#888;font-size:0.82rem;">Nurtures Growth</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>2025–2025</td>
+            <td><span class="rank-badge">Sergeant</span></td>
+            <td style="color:#888;font-size:0.82rem;">Connection &amp; Belonging</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>2026–2026</td>
+            <td><span class="rank-badge">Staff Sergeant</span></td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>2023</td>
+            <td><span class="rank-badge">Class Monitor</span></td>
+            <td>[Text]</td>
+            <td style="color:#aaa;font-size:0.82rem;">[Plan]<br>[Plan]</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top:3rem;">
+        <div class="section-label">Leadership Programmes</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin:0.5rem 0 1.5rem;color:var(--crimson)">2023 Programmes</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;">
+          <div class="comp-block" style="border-left-color:var(--gold);">
+            <h3>&lt;Key Project&gt;</h3>
+            <p style="font-size:0.85rem;color:#888;">&lt;My role&gt;</p>
+            <p style="font-size:0.85rem;color:#888;">&lt;My reflections&gt;</p>
+            <p style="font-size:0.85rem;color:#888;">&lt;How can I improve?&gt;</p>
+          </div>
+          <div class="comp-block" style="border-left-color:var(--gold);">
+            <h3>&lt;Key Project&gt;</h3>
+            <p style="font-size:0.85rem;color:#888;">&lt;My role&gt;</p>
+            <p style="font-size:0.85rem;color:#888;">&lt;My reflections&gt;</p>
+            <p style="font-size:0.85rem;color:#888;">&lt;How can I improve?&gt;</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NPCC -->
+<section id="npcc">
+  <div class="section-inner">
+    <div class="section-label">CCA</div>
+    <h2 class="section-title">NPCC</h2>
+    <div class="divider"></div>
+    <div class="npcc-intro fade-in">
+      <h3>National Police Cadet Corps</h3>
+      <p>My journey through NPCC has been one of the most formative experiences of my secondary school life. Rising through the ranks from Lance Corporal to Staff Sergeant, I've developed discipline, leadership, and a deep sense of responsibility.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem;" class="fade-in">
+      <div style="background:#fff;border-radius:8px;padding:1.2rem;text-align:center;border:1px solid var(--border);">
+        <div style="font-family:'Playfair Display',serif;color:var(--crimson);font-size:1.6rem;font-weight:700;">4+</div>
+        <div style="font-size:0.78rem;color:var(--muted);">Years in NPCC</div>
+      </div>
+      <div style="background:#fff;border-radius:8px;padding:1.2rem;text-align:center;border:1px solid var(--border);">
+        <div style="font-family:'Playfair Display',serif;color:var(--crimson);font-size:1.6rem;font-weight:700;">S/Sgt</div>
+        <div style="font-size:0.78rem;color:var(--muted);">Current Rank</div>
+      </div>
+      <div style="background:#fff;border-radius:8px;padding:1.2rem;text-align:center;border:1px solid var(--border);">
+        <div style="font-family:'Playfair Display',serif;color:var(--crimson);font-size:1.6rem;font-weight:700;">5</div>
+        <div style="font-size:0.78rem;color:var(--muted);">Ranks Achieved</div>
+      </div>
+      <div style="background:#fff;border-radius:8px;padding:1.2rem;text-align:center;border:1px solid var(--border);">
+        <div style="font-family:'Playfair Display',serif;color:var(--crimson);font-size:1.6rem;font-weight:700;">JSS</div>
+        <div style="font-size:0.78rem;color:var(--muted);">Jurong Secondary</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GIFT OF FEEDBACK -->
+<section id="feedback">
+  <div class="section-inner">
+    <div class="section-label">Reflections</div>
+    <h2 class="section-title">The Gift of Feedback</h2>
+    <div class="divider"></div>
+    <p style="color:#666;margin-bottom:2rem;font-size:0.9rem;">What the people around me say about my V.I.P.S:</p>
+    <div class="feedback-grid fade-in">
+      <div class="feedback-group">
+        <h3>👨‍👩‍👧 Family</h3>
+        <div class="feedback-item">[Feedback from family member 1]</div>
+        <div class="feedback-item">[Feedback from family member 2]</div>
+      </div>
+      <div class="feedback-group">
+        <h3>🤝 Classmates / Friends</h3>
+        <div class="feedback-item">[Feedback from classmate / friend]</div>
+        <div class="feedback-item">[Feedback from classmate / friend]</div>
+      </div>
+      <div class="feedback-group" style="grid-column:1/-1;">
+        <h3>👨‍🏫 Teacher / Coach / Instructor</h3>
+        <div class="feedback-item">[Feedback from teacher / coach / instructor]</div>
+        <div class="feedback-item">[Feedback from teacher / coach / instructor]</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-values">
+    <span>Loyalty</span> · Industry · <span>Sincerity</span> · Love
+  </div>
+  <div class="footer-copy">Tharunraj Narasimamorthy · Jurong Secondary School · e-Portfolio 2026</div>
+</footer>
+
+<script>
+  // Intersection observer for fade-in animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
